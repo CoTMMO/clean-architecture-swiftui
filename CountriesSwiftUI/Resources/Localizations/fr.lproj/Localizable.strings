@@ -1,0 +1,50 @@
+/* Common */
+"common.loading" = "Chargement...";
+"common.error" = "Erreur";
+"common.retry" = "Réessayer";
+"common.cancel" = "Annuler";
+"common.done" = "Terminé";
+"common.save" = "Enregistrer";
+"common.delete" = "Supprimer";
+"common.edit" = "Modifier";
+"common.search" = "Rechercher";
+"common.settings" = "Paramètres";
+
+/* Navigation */
+"navigation.countries" = "Pays";
+"navigation.country_details" = "Détails du pays";
+
+/* Countries List */
+"countries.list" = "Liste des pays";
+"countries.no_countries" = "Aucun pays trouvé";
+"countries.search" = "Rechercher des pays";
+
+/* Country Details */
+"country.population" = "Population";
+"country.capital" = "Capitale";
+"country.region" = "Région";
+"country.currencies" = "Devises";
+"country.languages" = "Langues";
+"country.borders" = "Frontières";
+
+/* Settings */
+"settings.theme" = "Thème";
+"settings.language" = "Langue";
+"settings.notifications" = "Notifications";
+"settings.about" = "À propos";
+
+/* Theme */
+"theme.light" = "Clair";
+"theme.dark" = "Sombre";
+"theme.system" = "Système";
+
+/* Permissions */
+"permissions.push_notifications" = "Notifications push";
+"permissions.allow_push" = "Autoriser les notifications";
+"permissions.push_description" = "Recevoir des notifications sur les mises à jour";
+
+/* Errors */
+"error.network" = "Erreur réseau";
+"error.server" = "Erreur serveur";
+"error.unknown" = "Erreur inconnue";
+"error.no_internet" = "Pas de connexion Internet";

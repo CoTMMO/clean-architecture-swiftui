@@ -21,9 +21,12 @@ struct ContentView: View {
             if viewModel.isRunningTests {
                 Text("Running unit tests")
             } else {
-                CountriesList(viewModel: .init(container: viewModel.container))
+                TabBarView(viewModel: .init(container: viewModel.container))
                     .attachEnvironmentOverrides(onChange: viewModel.onChangeHandler)
                     .modifier(RootViewAppearance(viewModel: .init(container: viewModel.container)))
+                    .environment(\.theme, ThemeManager.shared.currentTheme)
+                    .environment(\.localization, LocalizationManager.shared)
+                    .debugOverlay() // Add debug overlay for development/sandbox
             }
         }
     }

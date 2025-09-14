@@ -14,6 +14,7 @@ struct AppState: Equatable {
     var routing = ViewRouting()
     var system = System()
     var permissions = Permissions()
+    var preferences = Preferences()
 }
 
 extension AppState {
@@ -29,6 +30,7 @@ extension AppState {
 
 extension AppState {
     struct ViewRouting: Equatable {
+        var selectedTab: Tab = .countries
         var countriesList = CountriesList.Routing()
         var countryDetails = CountryDetails.Routing()
     }
@@ -46,6 +48,11 @@ extension AppState {
         var push: Permission.Status = .unknown
     }
     
+    struct Preferences: Equatable {
+        var themeType: ThemeType = .system
+        var language: AppLanguage = .english
+    }
+    
     static func permissionKeyPath(for permission: Permission) -> WritableKeyPath<AppState, Permission.Status> {
         let pathToPermissions = \AppState.permissions
         switch permission {
@@ -55,11 +62,19 @@ extension AppState {
     }
 }
 
+// MARK: - Preference Types
+
+enum Preference {
+    case theme
+    case language
+}
+
 func == (lhs: AppState, rhs: AppState) -> Bool {
     return lhs.userData == rhs.userData &&
         lhs.routing == rhs.routing &&
         lhs.system == rhs.system &&
-        lhs.permissions == rhs.permissions
+        lhs.permissions == rhs.permissions &&
+        lhs.preferences == rhs.preferences
 }
 
 #if DEBUG

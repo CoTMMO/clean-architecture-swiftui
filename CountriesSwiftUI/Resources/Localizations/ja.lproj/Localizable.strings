@@ -1,0 +1,50 @@
+/* Common */
+"common.loading" = "読み込み中...";
+"common.error" = "エラー";
+"common.retry" = "再試行";
+"common.cancel" = "キャンセル";
+"common.done" = "完了";
+"common.save" = "保存";
+"common.delete" = "削除";
+"common.edit" = "編集";
+"common.search" = "検索";
+"common.settings" = "設定";
+
+/* Navigation */
+"navigation.countries" = "国";
+"navigation.country_details" = "国の詳細";
+
+/* Countries List */
+"countries.list" = "国のリスト";
+"countries.no_countries" = "国が見つかりません";
+"countries.search" = "国を検索";
+
+/* Country Details */
+"country.population" = "人口";
+"country.capital" = "首都";
+"country.region" = "地域";
+"country.currencies" = "通貨";
+"country.languages" = "言語";
+"country.borders" = "国境";
+
+/* Settings */
+"settings.theme" = "テーマ";
+"settings.language" = "言語";
+"settings.notifications" = "通知";
+"settings.about" = "について";
+
+/* Theme */
+"theme.light" = "ライト";
+"theme.dark" = "ダーク";
+"theme.system" = "システム";
+
+/* Permissions */
+"permissions.push_notifications" = "プッシュ通知";
+"permissions.allow_push" = "通知を許可";
+"permissions.push_description" = "更新について通知を受け取る";
+
+/* Errors */
+"error.network" = "ネットワークエラー";
+"error.server" = "サーバーエラー";
+"error.unknown" = "不明なエラー";
+"error.no_internet" = "インターネット接続がありません";

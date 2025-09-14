@@ -17,6 +17,10 @@ struct AppEnvironment {
 extension AppEnvironment {
     
     static func bootstrap() -> AppEnvironment {
+        // Initialize configuration manager
+        let configManager = ConfigurationManager.shared
+        Logger.shared.info("Bootstrapping app for environment: \(configManager.environment.displayName)")
+        
         let appState = Store<AppState>(AppState())
         /*
          To see the deep linking in action:
@@ -33,12 +37,13 @@ extension AppEnvironment {
                 deepLinksHandler.open(deepLink: .showCountryFlag(alpha3Code: "AFG"))
             }
         */
-        let session = configuredURLSession()
-        let webRepositories = configuredWebRepositories(session: session)
+        let session = configuredURLSession(configManager: configManager)
+        let webRepositories = configuredWebRepositories(session: session, configManager: configManager)
         let dbRepositories = configuredDBRepositories(appState: appState)
         let services = configuredServices(appState: appState,
                                                 dbRepositories: dbRepositories,
-                                                webRepositories: webRepositories)
+                                                webRepositories: webRepositories,
+                                                configManager: configManager)
         let diContainer = DIContainer(appState: appState, services: services)
         let deepLinksHandler = RealDeepLinksHandler(container: diContainer)
         let pushNotificationsHandler = RealPushNotificationsHandler(deepLinksHandler: deepLinksHandler)
@@ -50,27 +55,34 @@ extension AppEnvironment {
                               systemEventsHandler: systemEventsHandler)
     }
     
-    private static func configuredURLSession() -> URLSession {
+    private static func configuredURLSession(configManager: ConfigurationManager) -> URLSession {
+        let apiConfig = configManager.apiConfiguration
         let configuration = URLSessionConfiguration.default
-        configuration.timeoutIntervalForRequest = 60
-        configuration.timeoutIntervalForResource = 120
+        configuration.timeoutIntervalForRequest = apiConfig.timeout
+        configuration.timeoutIntervalForResource = apiConfig.timeout * 2
         configuration.waitsForConnectivity = true
         configuration.httpMaximumConnectionsPerHost = 5
         configuration.requestCachePolicy = .returnCacheDataElseLoad
         configuration.urlCache = .shared
+        
+        Logger.shared.debug("URLSession configured with timeout: \(apiConfig.timeout)s")
         return URLSession(configuration: configuration)
     }
     
-    private static func configuredWebRepositories(session: URLSession) -> DIContainer.WebRepositories {
+    private static func configuredWebRepositories(session: URLSession, configManager: ConfigurationManager) -> DIContainer.WebRepositories {
+        let apiConfig = configManager.apiConfiguration
+        
         let countriesWebRepository = RealCountriesWebRepository(
             session: session,
-            baseURL: "https://restcountries.com/v2")
+            baseURL: apiConfig.baseURL)
         let imageWebRepository = RealImageWebRepository(
             session: session,
             baseURL: "https://ezgif.com")
         let pushTokenWebRepository = RealPushTokenWebRepository(
             session: session,
             baseURL: "https://fake.backend.com")
+        
+        Logger.shared.debug("Web repositories configured with baseURL: \(apiConfig.baseURL)")
         return .init(imageRepository: imageWebRepository,
                      countriesRepository: countriesWebRepository,
                      pushTokenWebRepository: pushTokenWebRepository)
@@ -84,7 +96,8 @@ extension AppEnvironment {
     
     private static func configuredServices(appState: Store<AppState>,
                                            dbRepositories: DIContainer.DBRepositories,
-                                           webRepositories: DIContainer.WebRepositories
+                                           webRepositories: DIContainer.WebRepositories,
+                                           configManager: ConfigurationManager
     ) -> DIContainer.Services {
         
         let countriesService = RealCountriesService(
@@ -102,6 +115,7 @@ extension AppEnvironment {
                 }
             })
         
+        Logger.shared.info("Services configured for environment: \(configManager.environment.displayName)")
         return .init(countriesService: countriesService,
                      imagesService: imagesService,
                      userPermissionsService: userPermissionsService)

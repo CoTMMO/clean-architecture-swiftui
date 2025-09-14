@@ -52,6 +52,9 @@ extension CountryDetails {
         func loadCountryDetails() {
             container.services.countriesService
                 .load(countryDetails: loadableSubject(\.details), country: country)
+            
+            // Track country details view
+            FirebaseTracker.shared.trackCountryView(country: country)
         }
         
         func showCountryDetailsSheet() {

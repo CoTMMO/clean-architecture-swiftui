@@ -1,0 +1,50 @@
+/* Common */
+"common.loading" = "Loading...";
+"common.error" = "Error";
+"common.retry" = "Retry";
+"common.cancel" = "Cancel";
+"common.done" = "Done";
+"common.save" = "Save";
+"common.delete" = "Delete";
+"common.edit" = "Edit";
+"common.search" = "Search";
+"common.settings" = "Settings";
+
+/* Navigation */
+"navigation.countries" = "Countries";
+"navigation.country_details" = "Country Details";
+
+/* Countries List */
+"countries.list" = "Countries List";
+"countries.no_countries" = "No countries found";
+"countries.search" = "Search countries";
+
+/* Country Details */
+"country.population" = "Population";
+"country.capital" = "Capital";
+"country.region" = "Region";
+"country.currencies" = "Currencies";
+"country.languages" = "Languages";
+"country.borders" = "Borders";
+
+/* Settings */
+"settings.theme" = "Theme";
+"settings.language" = "Language";
+"settings.notifications" = "Notifications";
+"settings.about" = "About";
+
+/* Theme */
+"theme.light" = "Light";
+"theme.dark" = "Dark";
+"theme.system" = "System";
+
+/* Permissions */
+"permissions.push_notifications" = "Push Notifications";
+"permissions.allow_push" = "Allow Push";
+"permissions.push_description" = "Get notified about updates";
+
+/* Errors */
+"error.network" = "Network Error";
+"error.server" = "Server Error";
+"error.unknown" = "Unknown Error";
+"error.no_internet" = "No Internet Connection";

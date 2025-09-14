@@ -27,6 +27,9 @@ struct CountriesList: View {
             .navigationViewStyle(DoubleColumnNavigationViewStyle())
         }
         .modifier(viewModel.localeReader)
+        .onAppear {
+            FirebaseTracker.shared.trackScreenView("countries_list")
+        }
         .onReceive(inspection.notice) { self.inspection.visit(self, $0) }
     }
     

@@ -70,9 +70,18 @@ extension CountriesList {
                 .load(countries: loadableSubject(\.countries),
                       search: countriesSearch.searchText,
                       locale: countriesSearch.locale)
+            
+            // Track search analytics
+            if !countriesSearch.searchText.isEmpty {
+                FirebaseTracker.shared.trackSearch(
+                    query: countriesSearch.searchText,
+                    resultCount: countries.value?.count ?? 0
+                )
+            }
         }
         
         func requestPushPermission() {
+            FirebaseTracker.shared.trackPushPermissionRequested()
             container.services.userPermissionsService
                 .request(permission: .pushNotifications)
         }

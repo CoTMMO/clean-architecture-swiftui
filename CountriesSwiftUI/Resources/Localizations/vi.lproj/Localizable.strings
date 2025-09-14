@@ -1,0 +1,50 @@
+/* Common */
+"common.loading" = "Đang tải...";
+"common.error" = "Lỗi";
+"common.retry" = "Thử lại";
+"common.cancel" = "Hủy";
+"common.done" = "Xong";
+"common.save" = "Lưu";
+"common.delete" = "Xóa";
+"common.edit" = "Chỉnh sửa";
+"common.search" = "Tìm kiếm";
+"common.settings" = "Cài đặt";
+
+/* Navigation */
+"navigation.countries" = "Quốc gia";
+"navigation.country_details" = "Chi tiết quốc gia";
+
+/* Countries List */
+"countries.list" = "Danh sách quốc gia";
+"countries.no_countries" = "Không tìm thấy quốc gia nào";
+"countries.search" = "Tìm kiếm quốc gia";
+
+/* Country Details */
+"country.population" = "Dân số";
+"country.capital" = "Thủ đô";
+"country.region" = "Khu vực";
+"country.currencies" = "Tiền tệ";
+"country.languages" = "Ngôn ngữ";
+"country.borders" = "Biên giới";
+
+/* Settings */
+"settings.theme" = "Giao diện";
+"settings.language" = "Ngôn ngữ";
+"settings.notifications" = "Thông báo";
+"settings.about" = "Giới thiệu";
+
+/* Theme */
+"theme.light" = "Sáng";
+"theme.dark" = "Tối";
+"theme.system" = "Hệ thống";
+
+/* Permissions */
+"permissions.push_notifications" = "Thông báo đẩy";
+"permissions.allow_push" = "Cho phép thông báo";
+"permissions.push_description" = "Nhận thông báo về cập nhật";
+
+/* Errors */
+"error.network" = "Lỗi mạng";
+"error.server" = "Lỗi máy chủ";
+"error.unknown" = "Lỗi không xác định";
+"error.no_internet" = "Không có kết nối Internet";

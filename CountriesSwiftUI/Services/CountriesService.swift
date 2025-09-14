@@ -53,12 +53,28 @@ struct RealCountriesService: CountriesService {
     }
     
     func refreshCountriesList() -> AnyPublisher<Void, Error> {
+        let traceId = FirebaseTracker.shared.startAPITrace(endpoint: "refresh_countries")
+        let startTime = Date()
+        
         return webRepository
             .loadCountries()
             .ensureTimeSpan(requestHoldBackTimeInterval)
             .flatMap { [dbRepository] in
                 dbRepository.store(countries: $0)
             }
+            .handleEvents(
+                receiveOutput: { _ in
+                    let responseTime = Date().timeIntervalSince(startTime)
+                    FirebaseTracker.shared.stopAPITrace(traceId: traceId, success: true, responseTime: responseTime)
+                },
+                receiveCompletion: { completion in
+                    if case .failure(let error) = completion {
+                        let responseTime = Date().timeIntervalSince(startTime)
+                        FirebaseTracker.shared.stopAPITrace(traceId: traceId, success: false, responseTime: responseTime)
+                        FirebaseTracker.shared.trackError(error, context: "refresh_countries")
+                    }
+                }
+            )
             .eraseToAnyPublisher()
     }
 
@@ -66,6 +82,9 @@ struct RealCountriesService: CountriesService {
         
         let cancelBag = CancelBag()
         countryDetails.wrappedValue.setIsLoading(cancelBag: cancelBag)
+        
+        // Track country view
+        FirebaseTracker.shared.trackCountryView(country: country)
 
         dbRepository
             .countryDetails(country: country)
@@ -81,12 +100,28 @@ struct RealCountriesService: CountriesService {
     }
     
     private func loadAndStoreCountryDetailsFromWeb(country: Country) -> AnyPublisher<Country.Details?, Error> {
+        let traceId = FirebaseTracker.shared.startAPITrace(endpoint: "country_details")
+        let startTime = Date()
+        
         return webRepository
             .loadCountryDetails(country: country)
             .ensureTimeSpan(requestHoldBackTimeInterval)
             .flatMap { [dbRepository] in
                 dbRepository.store(countryDetails: $0, for: country)
             }
+            .handleEvents(
+                receiveOutput: { _ in
+                    let responseTime = Date().timeIntervalSince(startTime)
+                    FirebaseTracker.shared.stopAPITrace(traceId: traceId, success: true, responseTime: responseTime)
+                },
+                receiveCompletion: { completion in
+                    if case .failure(let error) = completion {
+                        let responseTime = Date().timeIntervalSince(startTime)
+                        FirebaseTracker.shared.stopAPITrace(traceId: traceId, success: false, responseTime: responseTime)
+                        FirebaseTracker.shared.trackError(error, context: "country_details")
+                    }
+                }
+            )
             .eraseToAnyPublisher()
     }
     

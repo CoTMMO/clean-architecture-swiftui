@@ -19,6 +19,9 @@ struct CountryDetails: View {
     var body: some View {
         content
             .navigationBarTitle(viewModel.country.name(locale: locale))
+            .onAppear {
+                FirebaseTracker.shared.trackScreenView("country_details")
+            }
             .onReceive(inspection.notice) { self.inspection.visit(self, $0) }
     }
     
